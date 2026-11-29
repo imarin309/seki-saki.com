@@ -798,6 +798,28 @@ export const illusts: Illust[] = [
     descriptionEn:
       "I made a figure of my pet 🦎\n\n50×60×65\nStone clay, acrylic paint",
   },
+  {
+    id: "63",
+    slug: "xmas_geckos",
+    title: "X'mas Geckos",
+    category: "デジタル",
+    date: "2026/11/15",
+    image: `${BASE}/2026/X'mas_geckos.webp`,
+    width: 1200,
+    height: 1200,
+    description: "お店にもうクリスマスの商品が並んでる🦎🎄",
+  },
+  {
+    id: "64",
+    slug: "pug_coffee_time",
+    title: "Pug's Coffee Time",
+    category: "デジタル",
+    date: "2026/11/25",
+    image: `${BASE}/2026/PugCoffeeTime.webp`,
+    width: 1200,
+    height: 1200,
+    description: "",
+  },
 ];
 
 export const sortedIllusts = [...illusts].sort((a, b) => {
