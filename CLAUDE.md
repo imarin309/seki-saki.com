@@ -51,6 +51,7 @@ Vitest + React Testing Library によるコンポーネントのスモークテ�
 | `/works/[slug]`  | `app/works/[slug]/page.tsx`  | 実績詳細。クライアント処理は `WorkDetailClient.tsx`      |
 | `/about`         | `app/about/page.tsx`         | プロフィールページ                                       |
 | `/contact`       | `app/contact/page.tsx`       | 問い合わせページ（フォーム送信、`contact-worker/` 経由） |
+| `/terms`         | `app/terms/page.tsx`         | 作品の取り扱い（無断転載・AI学習の禁止など）             |
 
 上記の各ルートは `/en` プレフィックス付きで `app/en/` 配下にも同じ構成でミラーリングされています（例: `/en/illust/[slug]` → `app/en/illust/[slug]/page.tsx`）。
 
@@ -62,7 +63,7 @@ Vitest + React Testing Library によるコンポーネントのスモークテ�
 - `i18n/dictionaries.ts` — ナビゲーション・見出し・ボタン・空状態メッセージなど UI 文言の ja/en 辞書（`Dictionary` 型 + `getDictionary(locale)`）。UI 文言を追加・変更する際はここに ja/en 両方を追記します。
 - `data/illusts.ts` / `data/works.ts` — 各エントリが `titleEn` / `descriptionEn` を保持し、`getIllustTitle()` / `getIllustDescription()` / `getWorkTitle()` / `getWorkDescription()` でロケールに応じた文字列を取得します。作品追加時は英語版もあわせて記入してください（`Illust.titleEn`/`descriptionEn` は任意、`Work.titleEn`/`descriptionEn` は必須）。
 - `app/config.tsx` — イラストのカテゴリ（アナログ・デジタル・粘土）はデータ上のキーは日本語のまま固定し、`getIllustCategoryLabel(locale, category)` で表示ラベルのみ ja/en を切り替えます。
-- ページ実装の共有化 — 各ページの実装本体は `app/components/pages/*Content.tsx`（`HomeContent.tsx`, `IllustListContent.tsx`, `WorksListContent.tsx`, `AboutContent.tsx`, `ContactContent.tsx`）や `app/illust/[slug]/WorkDetailClient.tsx` / `app/works/[slug]/WorkDetailClient.tsx` に集約されており、`locale` prop を受け取ります。`app/*/page.tsx`（ja）と `app/en/*/page.tsx`（en）はそれぞれ `locale="ja"` / `locale="en"` を渡すだけの薄いラッパーです。新しいページを追加する際もこのパターンに従ってください。
+- ページ実装の共有化 — 各ページの実装本体は `app/components/pages/*Content.tsx`（`HomeContent.tsx`, `IllustListContent.tsx`, `WorksListContent.tsx`, `AboutContent.tsx`, `ContactContent.tsx`, `TermsContent.tsx`）や `app/illust/[slug]/WorkDetailClient.tsx` / `app/works/[slug]/WorkDetailClient.tsx` に集約されており、`locale` prop を受け取ります。`app/*/page.tsx`（ja）と `app/en/*/page.tsx`（en）はそれぞれ `locale="ja"` / `locale="en"` を渡すだけの薄いラッパーです。新しいページを追加する際もこのパターンに従ってください。
 - メタデータ — `app/layout.tsx` は日本語メタデータ、`app/en/layout.tsx` は英語メタデータ（`title` / `description` / `openGraph.locale` など）を `metadata` としてエクスポートし、Next.js のネストしたレイアウトのメタデータマージにより `/en` 配下のページへ自動適用されます。動的詳細ページ（`illust/[slug]`, `works/[slug]`）は ja/en それぞれの `page.tsx` で `generateMetadata` を個別定義し、`alternates.languages` でもう一方のロケール URL を指定しています。
 - `<html lang>` — ルートレイアウトの `<html>` タグは 1 つしか存在できないため、`app/components/SyncHtmlLang.tsx`（クライアントコンポーネント）が `usePathname()` を見て `document.documentElement.lang` を実行時に同期しています。
 - 新しいページ・ルートを追加する場合は、(1) 実装本体を `locale` prop 付き共有コンポーネントとして作成、(2) `app/` 配下に `locale="ja"` を渡すラッパーを追加、(3) `app/en/` 配下に `locale="en"` を渡すラッパーを追加、(4) `app/sitemap.ts` にエントリを追加、の 4 点セットで対応してください。
