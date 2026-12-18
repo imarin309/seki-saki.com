@@ -287,7 +287,9 @@ export default function StillHereContent() {
 
       <footer className="border-t border-white/10 py-8">
         <div className="container mx-auto px-6 text-center text-sm text-gray-500">
-          <p className="mb-2">{getDictionary("ja").footer.artworkNotice}</p>
+          <p className="mb-2 text-gray-400">
+            {getDictionary("ja").footer.artworkNotice}
+          </p>
           <p>&copy; 2026 seki-saki.com. All rights reserved.</p>
         </div>
       </footer>

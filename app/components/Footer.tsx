@@ -44,7 +44,7 @@ export function Footer() {
           </a>
         </div>
         <div className="space-y-2 text-xs leading-relaxed tracking-[0.1em] text-ink-muted sm:max-w-md sm:text-right">
-          <p>{dict.footer.artworkNotice}</p>
+          <p className="text-ink-soft">{dict.footer.artworkNotice}</p>
           <p>{dict.footer.copyright}</p>
         </div>
       </div>

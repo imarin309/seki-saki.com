@@ -169,7 +169,7 @@ export function Header() {
             transition={{ duration: 0.5, ease: EASE }}
             className="overflow-hidden border-t border-line bg-paper lg:hidden"
           >
-            <div className="flex flex-col px-6 py-2">
+            <div className="flex max-h-[calc(100dvh-4rem-2px)] flex-col overflow-y-auto px-6 py-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
