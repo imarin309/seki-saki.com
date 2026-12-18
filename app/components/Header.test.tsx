@@ -16,6 +16,10 @@ describe("Header", () => {
       "href",
       "/illust"
     );
+    expect(screen.getAllByRole("link", { name: "Terms" })[0]).toHaveAttribute(
+      "href",
+      "/terms"
+    );
   });
 
   it("renders en nav links with /en-prefixed paths on an en path", () => {
@@ -29,6 +33,10 @@ describe("Header", () => {
     expect(screen.getAllByRole("link", { name: "Illust" })[0]).toHaveAttribute(
       "href",
       "/en/illust"
+    );
+    expect(screen.getAllByRole("link", { name: "Terms" })[0]).toHaveAttribute(
+      "href",
+      "/en/terms"
     );
   });
 });

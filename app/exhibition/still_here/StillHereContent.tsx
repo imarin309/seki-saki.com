@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowLeft, ChevronDown, ImageIcon } from "lucide-react";
 import { INSTAGRAM_URL } from "@/app/meta";
+import { getDictionary } from "@/i18n/dictionaries";
 
 interface ExhibitionWork {
   number: string;
@@ -286,6 +287,7 @@ export default function StillHereContent() {
 
       <footer className="border-t border-white/10 py-8">
         <div className="container mx-auto px-6 text-center text-sm text-gray-500">
+          <p className="mb-2">{getDictionary("ja").footer.artworkNotice}</p>
           <p>&copy; 2026 seki-saki.com. All rights reserved.</p>
         </div>
       </footer>

@@ -72,6 +72,7 @@ export function Header() {
     { name: dict.nav.works, path: withLocale(locale, "/works") },
     { name: dict.nav.about, path: withLocale(locale, "/about") },
     { name: dict.nav.contact, path: withLocale(locale, "/contact") },
+    { name: dict.nav.terms, path: withLocale(locale, "/terms") },
   ];
 
   const externalLinks = [{ name: dict.nav.instagram, href: INSTAGRAM_URL }];
@@ -103,7 +104,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-9 md:flex">
+        <div className="hidden items-center gap-9 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.path}
@@ -139,7 +140,7 @@ export function Header() {
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="flex items-center gap-5 md:hidden">
+        <div className="flex items-center gap-5 lg:hidden">
           <LocaleSwitch locale={locale} jaPath={jaPath} enPath={enPath} />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -166,7 +167,7 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="overflow-hidden border-t border-line bg-paper md:hidden"
+            className="overflow-hidden border-t border-line bg-paper lg:hidden"
           >
             <div className="flex flex-col px-6 py-2">
               {navLinks.map((link) => (

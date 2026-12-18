@@ -7,6 +7,7 @@ export interface Dictionary {
     works: string;
     about: string;
     contact: string;
+    terms: string;
     instagram: string;
     openMenu: string;
   };
@@ -92,7 +93,15 @@ export interface Dictionary {
     formErrorLines: string[];
     privacyNote: string;
   };
+  terms: {
+    title: string;
+    kicker: string;
+    sections: { heading: string; body?: string; items?: string[] }[];
+    contactLink: string;
+  };
   footer: {
+    terms: string;
+    artworkNotice: string;
     copyright: string;
   };
 }
@@ -104,6 +113,7 @@ const ja: Dictionary = {
     works: "Works",
     about: "About",
     contact: "Contact",
+    terms: "Terms",
     instagram: "Instagram",
     openMenu: "メニューを開く",
   },
@@ -195,7 +205,38 @@ const ja: Dictionary = {
     privacyNote:
       "ご依頼の際にいただいた個人情報は、業務上の連絡・対応の目的にのみ使用し、第三者への提供は行いません。",
   },
+  terms: {
+    title: "作品の取り扱いについて",
+    kicker: "Terms",
+    sections: [
+      {
+        heading: "著作権",
+        body: "当サイトに掲載している作品・画像の著作権は、世木口に帰属します。",
+      },
+      {
+        heading: "禁止していること",
+        items: [
+          "作品の無断転載・複製・加工・再配布",
+          "無断での商用利用",
+          "自作として発表すること",
+          "AIの学習データとしての利用、および画像生成AIへの入力",
+        ],
+      },
+      {
+        heading: "ご紹介いただく場合",
+        body: "SNSやブログなどでのご紹介は、ページへのリンクをご利用ください。画像の掲載をご希望の場合は、事前にお問い合わせください。",
+      },
+      {
+        heading: "お問い合わせ",
+        body: "作品の使用については、Contactページからご連絡ください。",
+      },
+    ],
+    contactLink: "お問い合わせ",
+  },
   footer: {
+    terms: "作品の取り扱い",
+    artworkNotice:
+      "掲載作品の無断転載・無断使用、およびAI学習への利用を禁じます。",
     copyright: "© 2026 seki-saki.com. All rights reserved.",
   },
 };
@@ -207,6 +248,7 @@ const en: Dictionary = {
     works: "Works",
     about: "About",
     contact: "Contact",
+    terms: "Terms",
     instagram: "Instagram",
     openMenu: "Open menu",
   },
@@ -295,7 +337,38 @@ const en: Dictionary = {
     privacyNote:
       "Any personal information provided in your inquiry will be used solely for the purpose of responding to it and will not be shared with third parties.",
   },
+  terms: {
+    title: "Use of Artwork",
+    kicker: "Terms",
+    sections: [
+      {
+        heading: "Copyright",
+        body: "The copyright to all artwork and images on this site belongs to Sekiguchi.",
+      },
+      {
+        heading: "Prohibited uses",
+        items: [
+          "Reposting, copying, altering or redistributing the artwork without permission",
+          "Commercial use without permission",
+          "Presenting the artwork as your own",
+          "Using the artwork as AI training data, or as input to image-generating AI",
+        ],
+      },
+      {
+        heading: "Sharing",
+        body: "When introducing the artwork on social media or blogs, please link to the page. If you would like to post an image, please get in touch beforehand.",
+      },
+      {
+        heading: "Contact",
+        body: "For any use of the artwork, please get in touch via the Contact page.",
+      },
+    ],
+    contactLink: "Get in touch",
+  },
   footer: {
+    terms: "Terms",
+    artworkNotice:
+      "Unauthorized reproduction or use of the artwork on this site, including for AI training, is prohibited.",
     copyright: "© 2026 seki-saki.com. All rights reserved.",
   },
 };

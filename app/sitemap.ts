@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...withAlternates("/works"),
     ...withAlternates("/about"),
     ...withAlternates("/contact"),
+    ...withAlternates("/terms"),
   ];
 
   const illustRoutes: MetadataRoute.Sitemap = sortedIllusts.flatMap((illust) =>
